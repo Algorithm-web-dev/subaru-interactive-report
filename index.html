@@ -448,6 +448,48 @@ dl.sum dt{color:var(--body)} dl.sum dd{margin:0;font-weight:700}
 
 #devCar .s-h1sub{display:block;font-size:.72em;font-weight:600;color:#4A5060;margin-top:4px}
 
+/* one filter bar: dropdown buttons that show their current value */
+.s-fbar{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;background:#F4F6F9;border:1px solid #E3E6EC;padding:10px;margin-top:4px}
+.s-dd{position:relative}
+.s-dd[data-dd="sort"]{margin-left:auto}
+.s-ddb{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:138px;height:100%;border:1px solid #CFD4DD;background:#FFFFFF;padding:6px 32px 6px 12px;cursor:pointer;font-family:var(--text);text-align:left}
+.s-ddb:hover{border-color:#0D46FF}
+.s-ddb:focus-visible{outline:2px solid #0D46FF;outline-offset:1px}
+.s-ddb .k{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#717789}
+.s-ddb .v{font-size:13px;font-weight:600;color:#1C1C28;white-space:nowrap}
+.s-ddb i{position:absolute;right:12px;top:50%;margin-top:-2px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #1C1C28;transition:transform .15s}
+.s-ddb[aria-expanded="true"] i{transform:rotate(180deg)}
+.s-ddb.set{border-color:#0D46FF;box-shadow:inset 0 0 0 1px #0D46FF}
+.s-ddb.set .v{color:#0D46FF}
+.s-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:20;min-width:240px;background:#FFFFFF;border:1px solid #E3E6EC;box-shadow:0 12px 32px rgba(28,28,40,.16);padding:6px;display:grid;gap:1px}
+.s-dd[data-dd="sort"] .s-menu{left:auto;right:0}
+.s-opt{display:flex;justify-content:space-between;align-items:center;gap:16px;border:0;background:none;padding:8px 10px;font:500 13px/1.3 var(--text);color:#1C1C28;cursor:pointer;text-align:left;width:100%}
+.s-opt:hover,.s-opt:focus-visible{background:#F4F6F9;outline:none}
+.s-opt.on{color:#0D46FF;font-weight:700}
+.s-opt.on::after{content:"✓";margin-left:8px}
+.s-opt .c{margin-left:auto;color:#717789;font-weight:500;font-variant-numeric:tabular-nums}
+.s-opt.near{color:#0D46FF;font-weight:600;border-bottom:1px solid #E3E6EC;padding-bottom:10px;margin-bottom:4px}
+.s-mnote{font-size:11.5px;color:#717789;padding:8px 10px 4px !important;border-top:1px solid #E3E6EC;margin-top:4px !important}
+.s-morep{min-width:280px;padding:10px 12px;gap:0}
+.s-mrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0;border-bottom:1px solid #E3E6EC;font-size:13px;font-weight:600;color:#1C1C28}
+.s-mrow:last-child{border-bottom:0}
+.s-fake{border:1px solid #CFD4DD;padding:4px 10px;font-weight:500;color:#4A5060;font-size:12.5px}
+.s-nn{cursor:pointer}
+.s-nn small{display:block;font-weight:500;color:#717789;font-size:11.5px}
+.s-nn input{width:18px;height:18px;accent-color:#0D46FF;flex:none}
+.s-active{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.s-tag2{display:inline-flex;align-items:center;gap:6px;border:0;background:#E8EEFF;color:#0D46FF;font:600 12px/1 var(--text);padding:7px 10px;cursor:pointer}
+.s-tag2 b{font-size:14px;line-height:1}
+.s-clear{border:0;background:none;color:#4A5060;font:500 12px/1 var(--text);text-decoration:underline;cursor:pointer;padding:6px}
+@container (max-width:700px){
+  .s-fbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .s-dd[data-dd="sort"]{margin-left:0}
+  .s-ddb{min-width:0;width:100%}
+  .s-menu{min-width:0;width:max(100%,220px)}
+  .s-dd:nth-child(even) .s-menu{left:auto;right:0}
+}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:900px){
   .two,.calc,.imp,.shots,.wires{grid-template-columns:minmax(0,1fr)}
   .kpis,.stats,.scen{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -726,23 +768,33 @@ dl.sum dt{color:var(--body)} dl.sum dd{margin:0;font-weight:700}
             <div><h3 class="s-h1">Used Subaru Forester for sale</h3><p class="s-sub">53 in stock at 6 Subaru branches</p></div>
             <span class="pin" style="right:0;top:0">1</span>
           </div>
-          <div class="s-chips"><span class="s-chip">All models</span><span class="s-chip on">Forester · 53</span><span class="s-chip">Outback</span><span class="s-chip">Crosstrek</span><span class="s-chip">WRX</span></div>
-          <div class="s-branch pinwrap" id="sBranch" role="group" aria-label="Choose a branch">
-            <span class="s-blab">📍 Branch</span>
-            <button type="button" class="s-bch on" data-b="" aria-pressed="true">All branches · 53</button><button type="button" class="s-bch" data-b="Subaru Edenvale" aria-pressed="false">Edenvale · 19</button><button type="button" class="s-bch" data-b="Subaru Nelspruit" aria-pressed="false">Nelspruit · 14</button><button type="button" class="s-bch" data-b="Subaru Sandton" aria-pressed="false">Sandton · 10</button><button type="button" class="s-bch" data-b="Subaru Pietermaritzburg" aria-pressed="false">Pietermaritzburg · 5</button><button type="button" class="s-bch" data-b="Subaru Somerset West" aria-pressed="false">Somerset West · 4</button><button type="button" class="s-bch" data-b="Subaru Durban" aria-pressed="false">Durban · 1</button><button type="button" class="s-bch s-near" data-b="near">◎ Nearest to me</button>
-            <span class="pin" style="left:-8px;top:-10px">2</span>
+          <div class="s-fbar pinwrap" id="sFbar">
+            <div class="s-dd" data-dd="model"><button type="button" class="s-ddb set" aria-expanded="false"><span class="k">Model</span><span class="v">Forester · 53</span><i></i></button>
+              <div class="s-menu" hidden><button type="button" class="s-opt" data-v="all"><span>All models</span></button><button type="button" class="s-opt on" data-v="forester"><span>Forester</span><span class="c">53</span></button><button type="button" class="s-opt" data-v="outback"><span>Outback</span></button><button type="button" class="s-opt" data-v="crosstrek"><span>Crosstrek</span></button><button type="button" class="s-opt" data-v="wrx"><span>WRX</span></button></div></div>
+            <div class="s-dd" data-dd="branch"><button type="button" class="s-ddb" aria-expanded="false"><span class="k">Branch</span><span class="v">All branches · 53</span><i></i></button>
+              <div class="s-menu" hidden><button type="button" class="s-opt near" data-v="near"><span>◎ Nearest to me</span></button><button type="button" class="s-opt on" data-v=""><span>All branches</span><span class="c">53</span></button><button type="button" class="s-opt" data-v="Subaru Edenvale"><span>Edenvale</span><span class="c">19</span></button><button type="button" class="s-opt" data-v="Subaru Nelspruit"><span>Nelspruit</span><span class="c">14</span></button><button type="button" class="s-opt" data-v="Subaru Sandton"><span>Sandton</span><span class="c">10</span></button><button type="button" class="s-opt" data-v="Subaru Pietermaritzburg"><span>Pietermaritzburg</span><span class="c">5</span></button><button type="button" class="s-opt" data-v="Subaru Somerset West"><span>Somerset West</span><span class="c">4</span></button><button type="button" class="s-opt" data-v="Subaru Durban"><span>Durban</span><span class="c">1</span></button><p class="s-mnote">Only branches with Foresters in stock are listed.</p></div></div>
+            <div class="s-dd" data-dd="price"><button type="button" class="s-ddb" aria-expanded="false"><span class="k">Price</span><span class="v">Any price</span><i></i></button>
+              <div class="s-menu" hidden><button type="button" class="s-opt on" data-v=""><span>Any price</span></button><button type="button" class="s-opt" data-v="0-350000"><span>Under R350 000</span></button><button type="button" class="s-opt" data-v="350000-650000"><span>R350 000 – R650 000</span></button><button type="button" class="s-opt" data-v="650000-99999999"><span>Over R650 000</span></button></div></div>
+            <div class="s-dd" data-dd="more"><button type="button" class="s-ddb" aria-expanded="false"><span class="k">More filters</span><span class="v">Year, km, gearbox</span><i></i></button>
+              <div class="s-menu s-morep" hidden>
+                <div class="s-mrow"><span>Year</span><span class="s-fake">Any ▾</span></div>
+                <div class="s-mrow"><span>Mileage</span><span class="s-fake">Any ▾</span></div>
+                <div class="s-mrow"><span>Transmission</span><span class="s-fake">Any ▾</span></div>
+                <label class="s-mrow s-nn"><span>Nearly new only<small>2025 or newer, under 10 000 km</small></span><input type="checkbox" id="sNN"></label>
+              </div></div>
+            <div class="s-dd" data-dd="sort"><button type="button" class="s-ddb" aria-expanded="false"><span class="k">Sort</span><span class="v">Recommended</span><i></i></button>
+              <div class="s-menu" hidden><button type="button" class="s-opt on" data-v="rec"><span>Recommended</span></button><button type="button" class="s-opt" data-v="pa"><span>Price: low to high</span></button><button type="button" class="s-opt" data-v="pd"><span>Price: high to low</span></button><button type="button" class="s-opt" data-v="km"><span>Lowest mileage</span></button><button type="button" class="s-opt" data-v="yr"><span>Newest first</span></button></div></div>
+            <span class="pin" style="left:-8px;top:-8px">2</span>
           </div>
-          <div class="s-filters">
-            <span class="s-sel">Price ▾</span><span class="s-sel">Year ▾</span><span class="s-sel">Mileage ▾</span><span class="s-sel">Transmission ▾</span><span class="s-tog">☐ Nearly new only</span><span class="s-sel s-sort">Sort: recommended ▾</span>
-          </div>
+          <div class="s-active" id="sActive" hidden></div>
           <p class="s-count" id="sCount">Showing 6 of 53 Foresters across 6 branches</p>
           <div class="s-grid">
-            <article class="s-card pinwrap" data-branch="Subaru Sandton"><div class="s-ph"><img src="img/list-1.jpg" alt="White 2026 Subaru Forester 2.5i Premium in a showroom" width="201" height="149" loading="lazy"><span class="s-badge demo">Demo · 25 km</span><span class="s-heart">♡</span></div><div class="s-cb"><p class="s-t">2026 Forester 2.5i Premium</p><p class="s-m">25 km · Automatic · AWD</p><p class="s-m s-dl2">📍 Subaru Sandton</p><div class="s-pr"><span class="s-p">R740 000</span><span class="s-pm" data-pm="740000">≈ R0 pm</span></div><div class="s-btns"><span class="s-btn">Enquire now</span></div></div><span class="pin" style="left:8px;top:40px">3</span><span class="pin" style="right:8px;bottom:84px">4</span><span class="pin" style="right:8px;bottom:12px">5</span></article>
-            <article class="s-card" data-branch="Subaru Edenvale"><div class="s-ph"><img src="img/list-2.jpg" alt="Silver 2026 Subaru Forester 2.5i Field" width="201" height="149" loading="lazy"><span class="s-badge nn">Nearly new</span><span class="s-heart">♡</span></div><div class="s-cb"><p class="s-t">2026 Forester 2.5i Field</p><p class="s-m">7 350 km · Automatic · AWD</p><p class="s-m s-dl2">📍 Subaru Edenvale</p><div class="s-pr"><span class="s-p">R599 900</span><span class="s-pm" data-pm="599900">≈ R0 pm</span></div><div class="s-btns"><span class="s-btn">Enquire now</span></div></div></article>
-            <article class="s-card" data-branch="Subaru Nelspruit"><div class="s-ph"><img src="img/list-3.jpg" alt="Silver 2026 Subaru Forester 2.5i Premium in a showroom" width="201" height="149" loading="lazy"><span class="s-badge demo">Demo · 10 km</span><span class="s-heart">♡</span></div><div class="s-cb"><p class="s-t">2026 Forester 2.5i Premium</p><p class="s-m">10 km · Automatic · AWD</p><p class="s-m s-dl2">📍 Subaru Nelspruit</p><div class="s-pr"><span class="s-p">R830 000</span><span class="s-pm" data-pm="830000">≈ R0 pm</span></div><div class="s-btns"><span class="s-btn">Enquire now</span></div></div></article>
-            <article class="s-card" data-branch="Subaru Pietermaritzburg"><div class="s-ph"><img src="img/list-4.jpg" alt="Silver 2013 Subaru Forester 2.5 X outside a Subaru dealership" width="201" height="149" loading="lazy"><span class="s-badge val">Great value</span><span class="s-heart">♡</span></div><div class="s-cb"><p class="s-t">2013 Forester 2.5 X</p><p class="s-m">200 308 km · Automatic · AWD</p><p class="s-m s-dl2">📍 Subaru Pietermaritzburg</p><div class="s-pr"><span class="s-p">R130 000</span><span class="s-pm" data-pm="130000">≈ R0 pm</span></div><div class="s-btns"><span class="s-btn">Enquire now</span></div></div></article>
-            <article class="s-card" data-branch="Subaru Sandton"><div class="s-ph"><img src="img/list-5.jpg" alt="White 2024 Subaru Forester 2.0i-S ES in a showroom" width="201" height="149" loading="lazy"><span class="s-heart">♡</span></div><div class="s-cb"><p class="s-t">2024 Forester 2.0i-S ES</p><p class="s-m">75 415 km · Automatic · AWD</p><p class="s-m s-dl2">📍 Subaru Sandton</p><div class="s-pr"><span class="s-p">R499 900</span><span class="s-pm" data-pm="499900">≈ R0 pm</span></div><div class="s-btns"><span class="s-btn">Enquire now</span></div></div></article>
-            <article class="s-card" data-branch="Subaru Sandton"><div class="s-ph"><img src="img/list-6.jpg" alt="Silver 2025 Subaru Forester 2.5i-S ES in a showroom" width="201" height="149" loading="lazy"><span class="s-badge demo">Demo · 50 km</span><span class="s-heart">♡</span></div><div class="s-cb"><p class="s-t">2025 Forester 2.5i-S ES</p><p class="s-m">50 km · Automatic · AWD</p><p class="s-m s-dl2">📍 Subaru Sandton</p><div class="s-pr"><span class="s-p">R599 900</span><span class="s-pm" data-pm="599900">≈ R0 pm</span></div><div class="s-btns"><span class="s-btn">Enquire now</span></div></div></article>
+            <article class="s-card pinwrap" data-branch="Subaru Sandton" data-i="1" data-price="740000" data-km="25" data-year="2026" data-nn="1"><div class="s-ph"><img src="img/list-1.jpg" alt="White 2026 Subaru Forester 2.5i Premium in a showroom" width="201" height="149" loading="lazy"><span class="s-badge demo">Demo · 25 km</span><span class="s-heart">♡</span></div><div class="s-cb"><p class="s-t">2026 Forester 2.5i Premium</p><p class="s-m">25 km · Automatic · AWD</p><p class="s-m s-dl2">📍 Subaru Sandton</p><div class="s-pr"><span class="s-p">R740 000</span><span class="s-pm" data-pm="740000">≈ R0 pm</span></div><div class="s-btns"><span class="s-btn">Enquire now</span></div></div><span class="pin" style="left:8px;top:40px">3</span><span class="pin" style="right:8px;bottom:84px">4</span><span class="pin" style="right:8px;bottom:12px">5</span></article>
+            <article class="s-card" data-branch="Subaru Edenvale" data-i="2" data-price="599900" data-km="7350" data-year="2026" data-nn="1"><div class="s-ph"><img src="img/list-2.jpg" alt="Silver 2026 Subaru Forester 2.5i Field" width="201" height="149" loading="lazy"><span class="s-badge nn">Nearly new</span><span class="s-heart">♡</span></div><div class="s-cb"><p class="s-t">2026 Forester 2.5i Field</p><p class="s-m">7 350 km · Automatic · AWD</p><p class="s-m s-dl2">📍 Subaru Edenvale</p><div class="s-pr"><span class="s-p">R599 900</span><span class="s-pm" data-pm="599900">≈ R0 pm</span></div><div class="s-btns"><span class="s-btn">Enquire now</span></div></div></article>
+            <article class="s-card" data-branch="Subaru Nelspruit" data-i="3" data-price="830000" data-km="10" data-year="2026" data-nn="1"><div class="s-ph"><img src="img/list-3.jpg" alt="Silver 2026 Subaru Forester 2.5i Premium in a showroom" width="201" height="149" loading="lazy"><span class="s-badge demo">Demo · 10 km</span><span class="s-heart">♡</span></div><div class="s-cb"><p class="s-t">2026 Forester 2.5i Premium</p><p class="s-m">10 km · Automatic · AWD</p><p class="s-m s-dl2">📍 Subaru Nelspruit</p><div class="s-pr"><span class="s-p">R830 000</span><span class="s-pm" data-pm="830000">≈ R0 pm</span></div><div class="s-btns"><span class="s-btn">Enquire now</span></div></div></article>
+            <article class="s-card" data-branch="Subaru Pietermaritzburg" data-i="4" data-price="130000" data-km="200308" data-year="2013" data-nn="0"><div class="s-ph"><img src="img/list-4.jpg" alt="Silver 2013 Subaru Forester 2.5 X outside a Subaru dealership" width="201" height="149" loading="lazy"><span class="s-badge val">Great value</span><span class="s-heart">♡</span></div><div class="s-cb"><p class="s-t">2013 Forester 2.5 X</p><p class="s-m">200 308 km · Automatic · AWD</p><p class="s-m s-dl2">📍 Subaru Pietermaritzburg</p><div class="s-pr"><span class="s-p">R130 000</span><span class="s-pm" data-pm="130000">≈ R0 pm</span></div><div class="s-btns"><span class="s-btn">Enquire now</span></div></div></article>
+            <article class="s-card" data-branch="Subaru Sandton" data-i="5" data-price="499900" data-km="75415" data-year="2024" data-nn="0"><div class="s-ph"><img src="img/list-5.jpg" alt="White 2024 Subaru Forester 2.0i-S ES in a showroom" width="201" height="149" loading="lazy"><span class="s-heart">♡</span></div><div class="s-cb"><p class="s-t">2024 Forester 2.0i-S ES</p><p class="s-m">75 415 km · Automatic · AWD</p><p class="s-m s-dl2">📍 Subaru Sandton</p><div class="s-pr"><span class="s-p">R499 900</span><span class="s-pm" data-pm="499900">≈ R0 pm</span></div><div class="s-btns"><span class="s-btn">Enquire now</span></div></div></article>
+            <article class="s-card" data-branch="Subaru Sandton" data-i="6" data-price="599900" data-km="50" data-year="2025" data-nn="1"><div class="s-ph"><img src="img/list-6.jpg" alt="Silver 2025 Subaru Forester 2.5i-S ES in a showroom" width="201" height="149" loading="lazy"><span class="s-badge demo">Demo · 50 km</span><span class="s-heart">♡</span></div><div class="s-cb"><p class="s-t">2025 Forester 2.5i-S ES</p><p class="s-m">50 km · Automatic · AWD</p><p class="s-m s-dl2">📍 Subaru Sandton</p><div class="s-pr"><span class="s-p">R599 900</span><span class="s-pm" data-pm="599900">≈ R0 pm</span></div><div class="s-btns"><span class="s-btn">Enquire now</span></div></div></article>
             <div class="s-empty" id="sEmpty" hidden></div>
           </div>
           <div class="s-more"><span class="s-btn line" id="sMore">Show more Foresters (47)</span></div>
@@ -759,7 +811,7 @@ dl.sum dt{color:var(--body)} dl.sum dd{margin:0;font-weight:700}
     </div>
     <ol class="notes" data-notes="devList">
       <li><b>Stock first, with a real H1.</b> “Used Subaru Forester for sale” with the stock count, then cars straight away. Today the first car is ~1,380px down.</li>
-      <li><b>Branch first.</b> Only branches that have Foresters are offered, each with its stock count, plus “Nearest to me”. Today 4 of the 10 branches in the dropdown return no cars. Price, year, mileage and transmission sit in one slim bar below. Click a branch to try it.</li>
+      <li><b>One tidy filter bar.</b> Model, Branch, Price and More filters as dropdowns, with Sort on the right; each shows its current choice. Branch lists only branches with stock, with counts (today 4 of the 10 in the live dropdown return no cars). Chosen filters appear as tags you can remove. Try Branch, Price and Sort.</li>
       <li><b>Badges from the feed.</b> Demo (under 100 km), Nearly new (2025+ under 10 000 km) and Great value (under R350k) are set automatically.</li>
       <li><b>Branch and monthly estimate on every card</b>, so buyers see where the car is and what it could cost a month, using the finance calculator’s assumptions.</li>
       <li><b>Enquire straight from the card.</b> It fires its own GA event, so we can see which cards drive leads.</li>
@@ -1130,21 +1182,56 @@ dl.sum dt{color:var(--body)} dl.sum dd{margin:0;font-weight:700}
     rr();
   })();
 
-  /* branch filter on the listing design */
+
+  /* filter bar on the listing design */
   (function(){
-    var box=document.getElementById("sBranch"); if(!box)return;
+    var bar=document.getElementById("sFbar"); if(!bar)return;
     var COUNT={"":53,"Subaru Edenvale":19,"Subaru Nelspruit":14,"Subaru Sandton":10,"Subaru Pietermaritzburg":5,"Subaru Somerset West":4,"Subaru Durban":1};
-    var grid=box.parentElement.querySelector(".s-grid"), cards=[].slice.call(grid.querySelectorAll(".s-card[data-branch]"));
-    var cnt=document.getElementById("sCount"), more=document.getElementById("sMore"), empty=document.getElementById("sEmpty");
-    function pick(b,near){
-      [].forEach.call(box.querySelectorAll(".s-bch"),function(x){var on=x.dataset.b===b&&!x.classList.contains("s-near");x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on));});
-      var shown=0; cards.forEach(function(c){var ok=!b||c.dataset.branch===b;c.hidden=!ok;if(ok)shown++;});
-      var total=COUNT[b];
-      cnt.textContent=b?(near?"Nearest branch: ":"")+total+" Forester"+(total===1?"":"s")+" at "+b+(shown?" · showing "+shown:""):"Showing 6 of 53 Foresters across 6 branches";
-      more.textContent="Show more Foresters ("+Math.max(total-shown,0)+")"; more.parentElement.hidden=total-shown<=0;
-      empty.hidden=shown>0; if(!shown)empty.textContent="This design shows 6 sample cars. On the live site "+b+" has "+total+" Forester"+(total===1?"":"s")+".";
+    var PRICE={"":"Any price","0-350000":"Under R350 000","350000-650000":"R350 000 – R650 000","650000-99999999":"Over R650 000"};
+    var SORT={rec:"Recommended",pa:"Price: low to high",pd:"Price: high to low",km:"Lowest mileage",yr:"Newest first"};
+    var wrap=bar.parentElement, grid=wrap.querySelector(".s-grid"), empty=document.getElementById("sEmpty");
+    var cards=[].slice.call(grid.querySelectorAll(".s-card[data-i]"));
+    var cnt=document.getElementById("sCount"), more=document.getElementById("sMore"), act=document.getElementById("sActive"), nn=document.getElementById("sNN");
+    var st={branch:"",near:false,price:"",nn:false,sort:"rec"};
+    function dd(k){return bar.querySelector('.s-dd[data-dd="'+k+'"]');}
+    function closeAll(except){[].forEach.call(bar.querySelectorAll(".s-dd"),function(d){if(d===except)return;d.querySelector(".s-menu").hidden=true;d.querySelector(".s-ddb").setAttribute("aria-expanded","false");});}
+    function setBtn(k,val,on){var b=dd(k).querySelector(".s-ddb");b.querySelector(".v").textContent=val;b.classList.toggle("set",!!on);}
+    function mark(k,v){[].forEach.call(dd(k).querySelectorAll(".s-opt"),function(o){o.classList.toggle("on",o.dataset.v===v);});}
+    function apply(){
+      var lo=0,hi=Infinity; if(st.price){var r=st.price.split("-");lo=+r[0];hi=+r[1];}
+      var shown=cards.filter(function(c){var ok=(!st.branch||c.dataset.branch===st.branch)&&(+c.dataset.price>=lo&&+c.dataset.price<hi)&&(!st.nn||c.dataset.nn==="1");c.hidden=!ok;return ok;});
+      var key={rec:function(c){return +c.dataset.i;},pa:function(c){return +c.dataset.price;},pd:function(c){return -c.dataset.price;},km:function(c){return +c.dataset.km;},yr:function(c){return -c.dataset.year*1e7+ +c.dataset.km;}}[st.sort];
+      cards.slice().sort(function(a,b){return key(a)-key(b);}).forEach(function(c){grid.insertBefore(c,empty);});
+      setBtn("branch",st.branch?(st.near?"Nearest: ":"")+st.branch.replace("Subaru ","")+" · "+COUNT[st.branch]:"All branches · 53",!!st.branch); mark("branch",st.branch);
+      setBtn("price",PRICE[st.price],!!st.price); mark("price",st.price);
+      setBtn("sort",SORT[st.sort],st.sort!=="rec"); mark("sort",st.sort);
+      setBtn("more",st.nn?"Nearly new only":"Year, km, gearbox",st.nn); nn.checked=st.nn;
+      var tags=[]; if(st.branch)tags.push(["branch",st.branch.replace("Subaru ","")]); if(st.price)tags.push(["price",PRICE[st.price]]); if(st.nn)tags.push(["nn","Nearly new"]);
+      act.hidden=!tags.length;
+      act.innerHTML=tags.map(function(t){return '<button type="button" class="s-tag2" data-clear="'+t[0]+'">'+t[1]+' <b aria-hidden="true">×</b><span class="sr">Remove</span></button>';}).join("")+(tags.length>1?'<button type="button" class="s-clear" data-clear="all">Clear all</button>':"");
+      var filtered=st.price||st.nn, total=COUNT[st.branch];
+      if(!st.branch&&!filtered)cnt.textContent="Showing 6 of 53 Foresters across 6 branches";
+      else if(!filtered)cnt.textContent=total+" Forester"+(total===1?"":"s")+" at "+st.branch+(shown.length?" · showing "+shown.length+" in this design":"");
+      else cnt.textContent=shown.length+" of the 6 sample cars match"+(st.branch?" at "+st.branch:"");
+      var rest=filtered?0:Math.max(total-shown.length,0); more.textContent="Show more Foresters ("+rest+")"; more.parentElement.hidden=!rest;
+      empty.hidden=shown.length>0;
+      if(!shown.length)empty.textContent=filtered?"No sample cars match these filters. On the live site, results come from all 53 Foresters.":"This design shows 6 sample cars. On the live site "+st.branch+" has "+total+" Forester"+(total===1?"":"s")+".";
     }
-    box.addEventListener("click",function(e){var b=e.target.closest(".s-bch");if(!b)return;if(b.dataset.b==="near")pick("Subaru Edenvale",true);else pick(b.dataset.b,false);});
+    bar.addEventListener("click",function(e){
+      var b=e.target.closest(".s-ddb");
+      if(b){var d=b.parentElement,m=d.querySelector(".s-menu"),open=m.hidden;closeAll(d);m.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){var f=m.querySelector(".s-opt.on")||m.querySelector(".s-opt,input");if(f)f.focus();}return;}
+      var o=e.target.closest(".s-opt"); if(!o)return;
+      var k=o.closest(".s-dd").dataset.dd, v=o.dataset.v;
+      if(k==="branch"){st.near=v==="near";st.branch=st.near?"Subaru Edenvale":v;}
+      else if(k==="price")st.price=v;
+      else if(k==="sort")st.sort=v;
+      else if(k==="model"){mark("model","forester");}
+      closeAll(); apply(); var bb=o.closest(".s-dd").querySelector(".s-ddb"); bb.focus();
+    });
+    nn.addEventListener("change",function(){st.nn=nn.checked;apply();});
+    act.addEventListener("click",function(e){var c=e.target.closest("[data-clear]");if(!c)return;var k=c.dataset.clear;if(k==="branch"||k==="all"){st.branch="";st.near=false;}if(k==="price"||k==="all")st.price="";if(k==="nn"||k==="all")st.nn=false;apply();});
+    document.addEventListener("click",function(e){if(!bar.contains(e.target))closeAll();});
+    bar.addEventListener("keydown",function(e){if(e.key==="Escape"){var d=e.target.closest(".s-dd");closeAll();if(d)d.querySelector(".s-ddb").focus();}});
   })();
 
   /* ---------- impact model ---------- */
